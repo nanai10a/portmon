@@ -59,8 +59,8 @@ impl App {
         if self.metrics.port_range.available > 0 {
             let total = self.metrics.tcp_states.total_ephemeral();
             self.metrics.utilization =
-                ((total as u32 * 100) / self.metrics.port_range.available as u32) as u16;
-            self.metrics.tw_percent = ((self.metrics.tcp_states.time_wait as u32 * 100)
+                ((total * 100) / self.metrics.port_range.available as u32) as u16;
+            self.metrics.tw_percent = ((self.metrics.tcp_states.time_wait * 100)
                 / self.metrics.port_range.available as u32)
                 as u16;
         }
